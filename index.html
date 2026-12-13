@@ -58,6 +58,14 @@ input:focus,select:focus,textarea:focus,.btn:focus-visible,.hb:focus-visible,nav
 .seg button.on{background:var(--ink);color:var(--paper);font-weight:700}
 .seg button.on::before{content:"✔ "}
 .qty{display:inline-flex;align-items:center}.qty b{min-width:3em;text-align:center}.row>#newQty{flex:0 0 84px;min-width:84px}.mapf{width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);display:block}.mapnote{font-size:.8rem;color:var(--sub);margin:6px 0 0}.pick{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;padding:4px 0;cursor:pointer}.sp.on{border-left-width:8px;background:var(--bg2)}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-bottom:-1px;position:relative;z-index:1;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:6px 12px;border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:8px 8px 0 0;font:inherit;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--bg2);color:var(--ink);font-weight:700;border-color:var(--ink);border-top-width:3px;border-bottom-color:var(--bg2)}
+.drawer{background:var(--bg2);border:1px solid var(--ink);border-radius:0 8px 8px 8px;padding:12px}
+.drawer .dh{margin:0 0 8px;font-size:.8rem;color:var(--sub)}
+.drawer .chip{border-radius:6px;background:var(--card)}
+.drawer .chip.used{border-style:solid;opacity:1;font-weight:700;background:transparent}
+.card.on{border-left:6px solid var(--accent)}
 .sp{border-left:4px solid var(--accent);padding-left:10px;margin:8px 0}
 .sp h3{margin:0;font-size:1rem}.sp p{margin:2px 0;font-size:.9rem;color:var(--sub);white-space:pre-wrap}
 .note{background:var(--note);color:#222;padding:8px 10px;border-radius:4px;font-size:.85rem;transform:rotate(-.6deg);margin-bottom:12px}
@@ -120,9 +128,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var CATS = { '観光': '🏯', 'グルメ': '🍜', 'ホテル': '🛏', '移動': '🚃' };
 
   var mem = null, S;
-  function fresh() { var id = uid(); return { lists: [{ id: id, title: '初めての旅', items: [] }], cur: id, spots: [], pref: '', mysos: [], checks: {}, pass: { on: false, code: '' }, dark: false, route: true, seen: false, instDone: false }; }
+  function norm(o) { o.tpls = o.tpls || []; o.hiddenTpl = o.hiddenTpl || []; o.fam = o.fam || { kids: 1, age: '未就学児' }; o.spots = o.spots || []; o.mysos = o.mysos || []; o.checks = o.checks || {}; o.pass = o.pass || { on: false, code: '' }; o.lists.forEach(function (l) { if (l.pref == null) l.pref = o.pref || ''; l.items = l.items || []; }); return o; }
+  function fresh() { var id = uid(); return { lists: [{ id: id, title: '初めての旅', pref: '', items: [] }], cur: id, tpls: [], hiddenTpl: [], fam: { kids: 1, age: '未就学児' }, spots: [], pref: '', mysos: [], checks: {}, pass: { on: false, code: '' }, dark: false, route: true, seen: false, instDone: false }; }
   function load() {
-    try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.lists && o.lists.length) return o; } } catch (e) { if (mem) return mem; }
+    try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.lists && o.lists.length) return norm(o); } } catch (e) { if (mem) return mem; }
     return mem || fresh();
   }
   function save() {
@@ -138,20 +147,72 @@ document.addEventListener('DOMContentLoaded', function () {
   function applyTheme() { document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light'); var b = document.getElementById('darkBtn'); if (b) b.textContent = S.dark ? '☀️' : '🌙'; }
   function telHref(n) { return 'tel:' + String(n).replace(/#/g, '%23').replace(/[^0-9+%A-F]/g, ''); }
 
+  /* ---------- 型（テンプレート）---------- */
+  var BUILTIN = [
+    { id: 'b1', name: '国内1〜2泊（基本）', builtin: true, items: [['下着', 2], ['靴下', 2], ['着替え', 1], ['洗面用具', 1], ['タオル', 1], ['スマホ充電器', 1], ['モバイルバッテリー', 1], ['財布', 1], ['保険証', 1], ['常備薬', 1], ['折りたたみ傘', 1], ['乗車券・チケット', 1]] },
+    { id: 'b2', name: '長期・海外旅行', builtin: true, items: [['パスポート', 1], ['航空券・予約確認書', 1], ['海外旅行保険の書類', 1], ['現金・クレジットカード', 1], ['変換プラグ', 1], ['eSIM・Wi-Fi', 1], ['下着', 6], ['靴下', 6], ['着替え', 5], ['洗面用具', 1], ['常備薬', 1], ['スマホ充電器', 1], ['モバイルバッテリー', 1], ['折りたたみ傘', 1], ['洗濯用品', 1]] },
+    { id: 'b3', name: '温泉・リラックス旅', builtin: true, items: [['下着', 2], ['靴下', 2], ['着替え', 1], ['羽織りもの', 1], ['フェイスタオル', 2], ['スキンケア用品', 1], ['ヘアブラシ・ヘアゴム', 1], ['文庫本', 1], ['スマホ充電器', 1], ['財布', 1], ['保険証', 1], ['常備薬', 1]] },
+    { id: 'b4', name: '子連れファミリー旅行', builtin: true, kind: 'family', items: [] }
+  ];
+  var AGES = ['乳幼児', '未就学児', '小学生'];
+  function famItems(cfg) {
+    var n = Math.max(1, Math.min(5, parseInt(cfg.kids, 10) || 1)), a = cfg.age, L = [];
+    function P(t, q) { L.push({ t: t, q: Math.max(1, Math.min(99, q)) }); }
+    P('大人の下着', 3); P('大人の靴下', 3); P('大人の着替え', 2); P('保険証・医療証', 1); P('常備薬', 1); P('体温計', 1); P('絆創膏', 1); P('日焼け止め', 1); P('ウェットティッシュ', 2); P('スマホ充電器', 1); P('モバイルバッテリー', 1); P('財布', 1);
+    if (a === '乳幼児') { P('おむつ', 6 * n); P('おしりふき', n); P('子どもの着替え', 4 * n); P('スタイ・よだれかけ', 3 * n); P('母子手帳', 1); P('ミルク・離乳食', n); P('抱っこ紐・ベビーカー', 1); P('おもちゃ', n); P('バスタオル', n); }
+    else if (a === '未就学児') { P('子どもの着替え', 3 * n); P('子どもの下着', 3 * n); P('おむつ・トレーニングパンツ', 2 * n); P('おやつ', n); P('好きなおもちゃ・絵本', n); P('子ども用歯ブラシ', n); P('帽子', n); P('母子手帳', 1); }
+    else { P('子どもの着替え', 2 * n); P('子どもの下着', 2 * n); P('子どもの靴下', 2 * n); P('水筒', n); P('本・ゲーム', n); P('帽子', n); P('子ども用歯ブラシ', n); }
+    return L;
+  }
+  function tplItems(t) { return t.kind === 'family' ? famItems(S.fam) : t.items.map(function (x) { return Array.isArray(x) ? { t: x[0], q: x[1] } : { t: x.t, q: x.q }; }); }
+  function allTpls() { return BUILTIN.filter(function (b) { return S.hiddenTpl.indexOf(b.id) < 0; }).concat(S.tpls); }
+  function newTrip(title, items, pref) {
+    var nl = { id: uid(), title: String(title || '新しい旅').slice(0, 30), pref: pref || '', items: items.map(function (x) { return { id: uid(), t: x.t, q: Math.max(1, Math.min(99, x.q || 1)), done: false }; }) };
+    S.lists.push(nl); S.cur = nl.id; stampShown = false; save(); return nl;
+  }
+  function tplModal() {
+    var h = '<h2>🧩 型（テンプレート）</h2><p class="mapnote">型を選んで「この型で新しい旅を作る」を押すと、持ち物が丸ごと入った新しい旅ができます。</p>';
+    var T = allTpls();
+    if (!T.length) h += '<p>型がありません。下のボタンで初期テンプレートを復活できます。</p>';
+    T.forEach(function (t) {
+      var its = tplItems(t);
+      h += '<div class="card"><h3 style="margin:0 0 6px">' + esc(t.name) + (t.builtin ? '' : '（オリジナル）') + '</h3>';
+      if (t.kind === 'family') h += '<div class="row"><label style="flex:1;min-width:130px;font-size:.85rem">子どもの人数<select id="famKids">' + [1, 2, 3, 4, 5].map(function (k) { return '<option value="' + k + '"' + (+S.fam.kids === k ? ' selected' : '') + '>' + k + '人</option>'; }).join('') + '</select></label><label style="flex:1;min-width:130px;font-size:.85rem">年齢層<select id="famAge">' + AGES.map(function (a) { return '<option' + (a === S.fam.age ? ' selected' : '') + '>' + a + '</option>'; }).join('') + '</select></label></div>';
+      h += '<p class="mapnote">' + its.length + '品：' + its.slice(0, 8).map(function (x) { return esc(x.t) + '×' + x.q; }).join('、') + (its.length > 8 ? ' ほか' : '') + '</p><div class="row"><button class="btn pri" data-tpluse="' + t.id + '">この型で新しい旅を作る</button><button class="btn dng" data-tpldel="' + t.id + '">🗑 削除</button></div></div>';
+    });
+    h += '<div class="row"><button class="btn" data-act="restoretpl">↺ 初期テンプレートを復活する</button></div><button class="btn pri" data-act="close">閉じる</button>';
+    modal(h);
+  }
+  function tripsModal() {
+    var h = '<h2>📚 旅の一覧</h2>';
+    S.lists.forEach(function (l) {
+      var n = l.items.length, d = l.items.filter(function (x) { return x.done; }).length, all = n > 0 && d === n;
+      h += '<div class="card' + (l.id === S.cur ? ' on' : '') + '"><b>' + esc(l.title) + '</b>' + (l.id === S.cur ? '（✔ 表示中）' : '') +
+        '<p class="mapnote">📍 行き先：' + (l.pref ? esc(l.pref) : '未設定') + '<br>🎒 持ち物：' + d + '/' + n + (all ? '　✔ 完了スタンプ済' : '') + '</p>' +
+        '<div class="row"><button class="btn pri" data-topen="' + l.id + '">開く</button><button class="btn" data-tcopy="' + l.id + '">📄 複製</button><button class="btn dng" data-tdel="' + l.id + '">🗑 削除</button></div></div>';
+    });
+    h += '<div class="row"><button class="btn" data-act="tpls">🧩 型から新しい旅を作る</button></div><button class="btn pri" data-act="close">閉じる</button>';
+    modal(h);
+  }
+
   /* ---------- 準備 ---------- */
   function renderPack() {
     var L = cur(), n = L.items.length, d = L.items.filter(function (x) { return x.done; }).length, all = n > 0 && d === n;
-    var h = '<div class="card"><h2>📒 旅のタイトル</h2><div class="row"><select id="listSel" aria-label="旅を切り替え">' +
-      S.lists.map(function (x) { return '<option value="' + x.id + '"' + (x.id === L.id ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') +
-      '</select></div><div class="row"><input id="newTitle" placeholder="新しい旅（例：沖縄2泊3日）" maxlength="30"><button class="btn pri" data-act="newlist">＋ 追加</button></div>' +
+    var h = '<div class="card"><h2>📒 今の旅</h2><div class="row"><select id="listSel" aria-label="旅を切り替え">' +
+      S.lists.map(function (x) { return '<option value="' + x.id + '"' + (x.id === L.id ? ' selected' : '') + '>' + esc(x.title) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="row"><select id="areaSel" aria-label="行き先の都道府県"><option value="">📍 行き先の都道府県（未設定）</option>' + PREFS.map(function (p) { return '<option' + (p === L.pref ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>' +
+      '<div class="row"><button class="btn pri" data-act="trips">📚 旅の一覧</button><button class="btn" data-act="tpls">🧩 型から旅を作る</button></div>' +
+      '<div class="row"><button class="btn" data-act="copytrip">📄 このリストをコピーして新しい旅を作る</button><button class="btn" data-act="savetpl">💾 新しい型として保存</button></div>' +
+      '<div class="row"><input id="newTitle" placeholder="空の旅を追加（例：沖縄2泊3日）" maxlength="30"><button class="btn" data-act="newlist">＋ 追加</button></div>' +
       '<div class="row"><button class="btn" data-act="renlist">✏️ 名前変更</button><button class="btn" data-act="reset">↺ チェックをリセット</button><button class="btn dng" data-act="dellist">🗑 この旅を削除</button></div></div>';
     if (all) h += '<div class="card" style="text-align:center"><div class="stamp" role="img" aria-label="準備完了！旅を楽しもう！"><b>✔</b><span>準備完了！</span><small>旅を楽しもう！</small></div></div>';
-    h += '<div class="card"><h2>✏️ 持ち物を足す</h2><div class="chips" role="tablist">' +
-      Object.keys(TPL).map(function (c) { return '<button class="chip' + (c === tplCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + (c === tplCat ? '✔ ' : '') + esc(c) + '</button>'; }).join('') + '</div><div class="chips" style="margin-top:8px">' +
-      TPL[tplCat].map(function (t) { var u = L.items.some(function (x) { return x.t === t; }); return '<button class="chip' + (u ? ' used' : '') + '" data-tpl="' + esc(t) + '">' + (u ? '✔ ' : '＋ ') + esc(t) + '</button>'; }).join('') +
-      '</div><div class="row"><input id="newItem" placeholder="自由に書いて追加" maxlength="40"><input id="newQty" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="個数"><button class="btn pri" data-act="additem">追加</button></div></div>';
+    h += '<div class="card"><h2>✏️ 持ち物を足す</h2><div class="tabs" role="tablist">' +
+      Object.keys(TPL).map(function (c) { var on = c === tplCat; return '<button class="tab' + (on ? ' on' : '') + '" role="tab" aria-selected="' + on + '" data-cat="' + esc(c) + '">' + (on ? '📂 ' : '📁 ') + esc(c) + '</button>'; }).join('') +
+      '</div><div class="drawer" role="tabpanel"><p class="dh">「' + esc(tplCat) + '」から追加（もう一度押すと個数が増えます）</p><div class="chips">' +
+      TPL[tplCat].map(function (t) { var ex = L.items.filter(function (x) { return x.t === t; })[0]; return '<button class="chip' + (ex ? ' used' : '') + '" data-tpl="' + esc(t) + '">' + (ex ? '✔ ' : '＋ ') + esc(t) + (ex ? ' ×' + (ex.q || 1) : '') + '</button>'; }).join('') +
+      '</div></div><div class="row" style="margin-top:12px"><input id="newItem" placeholder="自由に書いて追加" maxlength="40"><input id="newQty" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="個数"><button class="btn pri" data-act="additem">追加</button></div></div>';
     h += '<div class="card"><h2>🎒 持ち物（' + d + '/' + n + '）</h2>';
-    if (!n) h += '<p style="color:var(--sub)">上のボタンから、持ち物を足してみましょう。</p>';
+    if (!n) h += '<p style="color:var(--sub)">上のタブから持ち物を足すか、「型から旅を作る」を使ってみましょう。</p>';
     L.items.forEach(function (it, i) {
       var q = it.q || 1;
       h += '<div class="item' + (it.done ? ' done' : '') + '"><label><input type="checkbox" data-chk="' + it.id + '"' + (it.done ? ' checked' : '') + '><span class="mk">' + (it.done ? '✔' : '□') + '</span><span class="t">' + esc(it.t) + '</span></label>' +
@@ -204,11 +265,11 @@ document.addEventListener('DOMContentLoaded', function () {
     S.mysos.forEach(function (m) { h += sosRow('m:' + m.id, m.name, m.memo || '', m.tel) + '<div class="row"><button class="btn" data-esos="' + m.id + '">✏️ 編集</button><button class="btn dng" data-dsos="' + m.id + '">🗑 削除</button></div>'; });
     h += '<div class="row"><input id="msName" placeholder="名前（例：宿泊先ホテル）" maxlength="30" value="' + esc(e ? e.name : '') + '"></div><div class="row"><input id="msTel" type="tel" inputmode="tel" placeholder="電話番号" maxlength="20" value="' + esc(e ? e.tel : '') + '"></div><div class="row"><input id="msMemo" placeholder="メモ（住所・予約番号など）" maxlength="80" value="' + esc(e ? e.memo : '') + '"></div>' +
       '<button class="btn pri" data-act="savesos">' + (e ? '✔ 更新する' : '＋ 登録する') + '</button>' + (e ? ' <button class="btn" data-act="cancelsos">キャンセル</button>' : '') + '</div>';
-    h += '<div class="card"><h2>📍 行き先エリア</h2><select id="prefSel" aria-label="都道府県"><option value="">都道府県を選ぶ</option>' + PREFS.map(function (p) { return '<option' + (p === S.pref ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>';
-    if (S.pref) {
-      h += '<div class="card"><h2>🧭 ' + esc(S.pref) + 'の目安</h2>' +
-        sosRow('a:med', S.pref + '：夜間・休日の診療先', '厚生労働省「医療情報ネット（ナビイ）」で ' + S.pref + ' を選んで確認', '') +
-        sosRow('a:tour', S.pref + '：観光相談', '最寄りの駅・空港の観光案内所、または宿に確認', '') +
+    h += '<div class="card"><h2>📍 行き先エリア</h2><select id="prefSel" aria-label="都道府県"><option value="">都道府県を選ぶ</option>' + PREFS.map(function (p) { return '<option' + (p === cur().pref ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>';
+    if (cur().pref) {
+      h += '<div class="card"><h2>🧭 ' + esc(cur().pref) + 'の目安</h2>' +
+        sosRow('a:med', cur().pref + '：夜間・休日の診療先', '厚生労働省「医療情報ネット（ナビイ）」で ' + cur().pref + ' を選んで確認', '') +
+        sosRow('a:tour', cur().pref + '：観光相談', '最寄りの駅・空港の観光案内所、または宿に確認', '') +
         '<div class="row"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.iryou.teikyouseido.mhlw.go.jp/" target="_blank" rel="noopener">🌐 医療情報ネットを開く（オンライン）</a></div></div>';
     }
     h += '<div class="card"><h2>🇯🇵 全国共通</h2>' + NAT.map(function (r) { return sosRow('p:' + r[0], r[1], r[2], r[0]); }).join('') + '</div>';
@@ -225,10 +286,10 @@ document.addEventListener('DOMContentLoaded', function () {
   function modal(html) { mroot.innerHTML = '<div class="ov" data-act="ovclose"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>'; }
   function closeModal() { mroot.innerHTML = ''; }
   function helpModal() {
-    modal('<h2>📖 使い方</h2><p><b>🎒 準備</b>：カテゴリのボタンで持ち物を追加し、個数は − / ＋ で変えられます。全部チェックすると「準備完了」スタンプが押されます。旅ごとにリストを切り替えられます。</p><p><b>🗺 マップ・メモ</b>：行きたい場所を名前と住所で登録し、一覧から選ぶと地図が表示されます。地図は電波がある時だけ表示されますが、一覧は圏外でも見られます。</p><p><b>🛟 おまもりSOS</b>：まず「マイSOS」に宿などを登録。都道府県を選ぶと目安の窓口が出ます。旅行前に電話番号を確認して「確認済み」にチェックしましょう。</p><p><b>⚙ 設定</b>：パスコードの設定・変更・解除ができます（初期はオフ）。</p><p style="color:var(--sub);font-size:.85rem">データはこの端末内にだけ保存されます。</p><button class="btn pri" data-act="close">閉じる</button>');
+    modal('<h2>📖 使い方</h2><p><b>🎒 準備</b>：カテゴリのボタンで持ち物を追加し、個数は − / ＋ で変えられます。全部チェックすると「準備完了」スタンプが押されます。「旅の一覧」で旅の切替・複製・削除ができ、「型から旅を作る」で持ち物をまるごと用意できます。</p><p><b>🗺 マップ・メモ</b>：行きたい場所を名前と住所で登録し、一覧から選ぶと地図が表示されます。地図は電波がある時だけ表示されますが、一覧は圏外でも見られます。</p><p><b>🛟 おまもりSOS</b>：まず「マイSOS」に宿などを登録。都道府県を選ぶと目安の窓口が出ます。旅行前に電話番号を確認して「確認済み」にチェックしましょう。</p><p><b>⚙ 設定</b>：パスコードの設定・変更・解除ができます（初期はオフ）。</p><p style="color:var(--sub);font-size:.85rem">データはこの端末内にだけ保存されます。</p><button class="btn pri" data-act="close">閉じる</button>');
   }
   function settingsModal() {
-    modal('<h2>⚙ 設定</h2><div class="card"><h2>🔒 パスコード（4桁）</h2><p>状態：' + (S.pass.on ? '✔ オン' : '□ オフ') + '</p><input id="pc1" type="password" inputmode="numeric" maxlength="4" placeholder="新しい4桁" autocomplete="off"><div class="row"><button class="btn pri" data-act="setpass">設定・変更</button>' + (S.pass.on ? '<button class="btn dng" data-act="offpass">解除</button>' : '') + '</div></div><div class="card"><h2>🧳 旅行プロファイル</h2><p>旅のタイトルは「準備」タブで追加・切替・削除できます。</p></div><button class="btn pri" data-act="close">閉じる</button>');
+    modal('<h2>⚙ 設定</h2><div class="card"><h2>🔒 パスコード（4桁）</h2><p>状態：' + (S.pass.on ? '✔ オン' : '□ オフ') + '</p><input id="pc1" type="password" inputmode="numeric" maxlength="4" placeholder="新しい4桁" autocomplete="off"><div class="row"><button class="btn pri" data-act="setpass">設定・変更</button>' + (S.pass.on ? '<button class="btn dng" data-act="offpass">解除</button>' : '') + '</div></div><div class="card"><h2>🧳 旅行プロファイル</h2><p>旅の切替・複製・削除は「旅の一覧」から行えます。</p><button class="btn" data-act="trips">📚 旅の一覧を開く</button></div><div class="card"><h2>🧩 初期テンプレート</h2><p>削除した初期の型をすべて元に戻します。</p><button class="btn" data-act="restoretpl2">↺ 初期テンプレートを復活する</button></div><button class="btn pri" data-act="close">閉じる</button>');
   }
   function lockScreen() {
     mroot.innerHTML = '<div class="ov" style="background:var(--paper)"><div class="modal"><h2>🔒 たびよし</h2><p>パスコードを入力してください</p><input id="lk" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="パスコード"><div class="row"><button class="btn pri" data-act="unlock">開く</button></div></div></div>';
@@ -256,6 +317,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if ((el = t.closest('[data-tab]'))) { tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); return; }
     if ((el = t.closest('[data-cat]'))) { tplCat = el.getAttribute('data-cat'); render(); return; }
     if ((el = t.closest('[data-tpl]'))) { var nm = el.getAttribute('data-tpl'); addItem(nm, 1); toast('「' + nm + '」を追加しました'); return; }
+    if ((el = t.closest('[data-topen]'))) { S.cur = el.getAttribute('data-topen'); stampShown = false; tab = 'pack'; save(); closeModal(); render(); window.scrollTo(0, 0); return; }
+    if ((el = t.closest('[data-tcopy]'))) { var sid0 = el.getAttribute('data-tcopy'), src = S.lists.filter(function (x) { return x.id === sid0; })[0]; if (src) { newTrip(src.title + '（コピー）', src.items, src.pref); tab = 'pack'; closeModal(); render(); toast('コピーして新しい旅を作りました'); } return; }
+    if ((el = t.closest('[data-tdel]'))) { var did0 = el.getAttribute('data-tdel'); if (S.lists.length < 2) { toast('最後の1つは削除できません'); return; } if (window.confirm('この旅を削除しますか？')) { S.lists = S.lists.filter(function (x) { return x.id !== did0; }); if (S.cur === did0) S.cur = S.lists[0].id; save(); tripsModal(); render(); } return; }
+    if ((el = t.closest('[data-tpluse]'))) { var tid = el.getAttribute('data-tpluse'), tp = allTpls().filter(function (x) { return x.id === tid; })[0]; if (tp) { var ttl = window.prompt('新しい旅のタイトル', tp.name); if (ttl === null) return; newTrip(ttl.trim() || tp.name, tplItems(tp), ''); tab = 'pack'; closeModal(); render(); toast('型から新しい旅を作りました。個数や不要な物を整えましょう'); window.scrollTo(0, 0); } return; }
+    if ((el = t.closest('[data-tpldel]'))) { var xid = el.getAttribute('data-tpldel'); if (window.confirm('この型を削除しますか？（初期の型は設定または型の画面から復活できます）')) { if (/^b\d+$/.test(xid)) { if (S.hiddenTpl.indexOf(xid) < 0) S.hiddenTpl.push(xid); } else S.tpls = S.tpls.filter(function (x) { return x.id !== xid; }); save(); tplModal(); } return; }
     if ((el = t.closest('[data-qm]'))) { qty(el.getAttribute('data-qm'), -1); return; }
     if ((el = t.closest('[data-qp]'))) { qty(el.getAttribute('data-qp'), 1); return; }
     if ((el = t.closest('[data-up]'))) { move(el.getAttribute('data-up'), -1); return; }
@@ -269,10 +335,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var a = el.getAttribute('data-act');
       if (a === 'ovclose') { if (t === el || t.classList.contains('stamp')) closeModal(); return; }
       if (a === 'close') closeModal();
+      else if (a === 'trips') tripsModal();
+      else if (a === 'tpls') tplModal();
+      else if (a === 'copytrip') { var c0 = cur(); newTrip(c0.title + '（コピー）', c0.items, c0.pref); render(); toast('コピーして新しい旅を作りました。個数や不要な物を整えましょう'); window.scrollTo(0, 0); }
+      else if (a === 'savetpl') { var c1 = cur(); if (!c1.items.length) { toast('持ち物が空です'); return; } var tn = window.prompt('型の名前', c1.title + 'の型'); if (tn && tn.trim()) { S.tpls.push({ id: uid(), name: tn.trim().slice(0, 30), items: c1.items.map(function (x) { return { t: x.t, q: x.q || 1 }; }) }); save(); toast('新しい型として保存しました'); } }
+      else if (a === 'restoretpl' || a === 'restoretpl2') { S.hiddenTpl = []; save(); if (a === 'restoretpl') tplModal(); toast('初期テンプレートを復活しました'); }
       else if (a === 'help') helpModal();
       else if (a === 'settings') settingsModal();
       else if (a === 'dark') { S.dark = !S.dark; applyTheme(); save(); }
-      else if (a === 'newlist') { var tt = val('newTitle'); if (!tt) { toast('旅のタイトルを入れてください'); return; } var nl = { id: uid(), title: tt, items: [] }; S.lists.push(nl); S.cur = nl.id; save(); render(); toast('新しい旅を作りました'); }
+      else if (a === 'newlist') { var tt = val('newTitle'); if (!tt) { toast('旅のタイトルを入れてください'); return; } var nl = { id: uid(), title: tt, pref: '', items: [] }; S.lists.push(nl); S.cur = nl.id; save(); render(); toast('新しい旅を作りました'); }
       else if (a === 'renlist') { var nn = window.prompt('新しい名前', cur().title); if (nn && nn.trim()) { cur().title = nn.trim().slice(0, 30); save(); render(); } }
       else if (a === 'reset') { cur().items.forEach(function (x) { x.done = false; }); stampShown = false; save(); render(); toast('チェックをリセットしました'); }
       else if (a === 'dellist') { if (S.lists.length < 2) { toast('最後の1つは削除できません'); return; } if (window.confirm('「' + cur().title + '」を削除しますか？')) { S.lists = S.lists.filter(function (x) { return x.id !== S.cur; }); S.cur = S.lists[0].id; save(); render(); } }
@@ -295,8 +366,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('change', function (ev) {
     var t = ev.target; if (!t || !t.getAttribute) return;
-    if (t.id === 'listSel') { S.cur = t.value; stampShown = false; save(); render(); }
-    else if (t.id === 'prefSel') { S.pref = t.value; save(); render(); }
+    if (t.id === 'famKids') { S.fam.kids = parseInt(t.value, 10) || 1; save(); tplModal(); }
+    else if (t.id === 'famAge') { S.fam.age = t.value; save(); tplModal(); }
+    else if (t.id === 'areaSel') { cur().pref = t.value; save(); render(); }
+    else if (t.id === 'listSel') { S.cur = t.value; stampShown = false; save(); render(); }
+    else if (t.id === 'prefSel') { cur().pref = t.value; save(); render(); }
     else if (t.hasAttribute('data-chk')) {
       var id = t.getAttribute('data-chk'), L = cur();
       L.items.forEach(function (x) { if (x.id === id) x.done = t.checked; });
