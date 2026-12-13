@@ -1,0 +1,16 @@
+{
+  "name": "たびよし｜旅の準備・マップメモ＆おまもりSOS",
+  "short_name": "たびよし",
+  "description": "旅の持ち物準備と行きたい場所メモをするだけで、現地の緊急連絡先が自動セットされる安心の旅手帳PWA。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4ECD8",
+  "theme_color": "#1F3A5F",
+  "lang": "ja",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
