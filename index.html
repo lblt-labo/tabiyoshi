@@ -3,62 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>たびよし｜旅の準備・マップメモ＆おまもりSOS</title>
-<meta name="description" content="旅の持ち物準備と行きたい場所メモをするだけで、現地の緊急連絡先が自動セットされる安心の旅手帳PWA。">
-<meta name="theme-color" content="#1F3A5F">
+<title>たびよし｜旅の楽しみも、いざというときの安心もひとつに</title>
+<meta name="description" content="旅の楽しみも、いざというときの安心もひとつに。持ち物の準備と行きたい場所のメモで、現地の緊急連絡先も自動セットされる旅手帳。">
+<meta name="theme-color" content="#2C2C2C">
 <meta property="og:type" content="website">
-<meta property="og:title" content="たびよし｜旅の準備・マップメモ＆おまもりSOS">
-<meta property="og:description" content="旅の持ち物準備と行きたい場所メモをするだけで、現地の緊急連絡先が自動セットされる安心の旅手帳PWA。">
+<meta property="og:title" content="たびよし｜旅の楽しみも、いざというときの安心もひとつに">
+<meta property="og:description" content="旅の楽しみも、いざというときの安心もひとつに。持ち物の準備と行きたい場所のメモで、現地の緊急連絡先も自動セットされる旅手帳。">
 <meta property="og:image" content="./ogp.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="たびよし｜旅の準備・マップメモ＆おまもりSOS">
-<meta name="twitter:description" content="旅の持ち物準備と行きたい場所メモをするだけで、現地の緊急連絡先が自動セットされる安心の旅手帳PWA。">
+<meta name="twitter:title" content="たびよし｜旅の楽しみも、いざというときの安心もひとつに">
+<meta name="twitter:description" content="旅の楽しみも、いざというときの安心もひとつに。持ち物の準備と行きたい場所のメモで、現地の緊急連絡先も自動セットされる旅手帳。">
 <meta name="twitter:image" content="./ogp.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
-:root{--paper:#F4ECD8;--card:#FFFBF0;--ink:#1F3A5F;--sub:#5B6B80;--line:#C9B98F;--accent:#0072B2;--warn:#D55E00;--note:#F5D547;--ok:#1F3A5F;--bg2:#E9DDBF}
-[data-theme=dark]{--paper:#141B26;--card:#1E2837;--ink:#F1E9D2;--sub:#A9B4C4;--line:#3C4A5F;--accent:#56B4E9;--warn:#E69F00;--note:#6B5A12;--ok:#F1E9D2;--bg2:#243044}
+:root{--paper:#F7F6F2;--card:#FFFFFF;--ink:#2C2C2C;--sub:#5C5C5C;--line:#D8D4C6;--accent:#0072B2;--warn:#D55E00;--note:#F6EAB0;--bg2:#ECEBE4}
+[data-theme=dark]{--paper:#181A1F;--card:#23262D;--ink:#ECEAE3;--sub:#AAB0BB;--line:#3B404B;--accent:#56B4E9;--warn:#E69F00;--note:#4A4118;--bg2:#2A2E37}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.6;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(120,100,60,.12) 31px 32px)}
+body{background:var(--paper);color:var(--ink);font-family:"Yu Gothic","游ゴシック","Hiragino Kaku Gothic ProN","Hiragino Sans",Meiryo,sans-serif;line-height:1.6;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px));background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(120,100,60,.06) 31px 32px)}
 header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:6px;padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
 header h1{font-size:1.25rem;margin:0;flex:1;letter-spacing:.08em}
 header h1 small{display:block;font-size:.62rem;letter-spacing:0;opacity:.8}
-.hb{min-width:44px;min-height:44px;border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:12px;font-size:1.1rem;cursor:pointer}
+.hb{min-width:44px;min-height:44px;border:1px solid var(--paper);background:transparent;color:var(--paper);border-radius:12px;font-size:1.1rem;cursor:pointer}
 main{max-width:640px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:6px 14px 8px 14px;padding:12px;margin:0 0 12px;box-shadow:3px 3px 0 var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px}
 .card h2{font-size:1.05rem;margin:0 0 8px}
-.btn{min-height:44px;min-width:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+.btn{min-height:44px;min-width:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
 .btn:active{transform:translateY(2px);background:var(--note)}
 .btn.pri{background:var(--ink);color:var(--paper)}
 .btn.dng{border-style:dashed;border-color:var(--warn);color:var(--warn)}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:44px;width:100%}
 input:focus,select:focus,textarea:focus,.btn:focus-visible,.hb:focus-visible,nav button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .row>input,.row>select{flex:1;min-width:120px;width:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{min-height:44px;padding:6px 12px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;font:inherit;cursor:pointer}
+.chip{min-height:44px;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;font:inherit;cursor:pointer}
 .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
 .chip.used{border-style:dashed;opacity:.55}
-.item{display:flex;align-items:center;gap:4px;min-height:48px;border-bottom:1px dashed var(--line)}
-.item label{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.item{flex-wrap:wrap;display:flex;align-items:center;gap:4px;min-height:48px;border-bottom:1px dashed var(--line)}
+.item label{flex:1 1 150px;display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .item input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--accent);flex:none}
 .item.done .t{text-decoration:line-through;color:var(--sub)}
 .item .mk{font-weight:700;width:1.4em}
-.sm{min-width:44px;min-height:44px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font-size:1rem;cursor:pointer}
+.sm{min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font-size:1rem;cursor:pointer}
 .stamp{margin:6px auto 14px;width:210px;height:210px;border:7px double var(--warn);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--warn);font-weight:900;text-align:center;transform:rotate(-9deg);background:rgba(213,94,0,.07);animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
 .stamp b{font-size:2.6rem;line-height:1}.stamp span{font-size:1.25rem}.stamp small{font-size:.8rem;border-top:2px solid var(--warn);margin-top:6px;padding-top:4px}
 @keyframes pop{0%{transform:scale(2.4) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(-9deg);opacity:1}}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(10,15,25,.6);display:flex;align-items:center;justify-content:center;padding:16px}
-.modal{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:16px}
-.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.modal{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:14px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:16px}
+.seg{display:flex;border:1px solid var(--ink);border-radius:12px;overflow:hidden;margin-bottom:10px}
 .seg button{flex:1;min-height:44px;border:0;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .seg button.on{background:var(--ink);color:var(--paper);font-weight:700}
 .seg button.on::before{content:"✔ "}
-svg.board{width:100%;height:auto;display:block;border:2px solid var(--ink);border-radius:10px;background:var(--bg2);touch-action:manipulation}
-.sp{border-left:8px solid var(--accent);padding-left:10px;margin:8px 0}
+.qty{display:inline-flex;align-items:center}.qty b{min-width:3em;text-align:center}.row>#newQty{flex:0 0 84px;min-width:84px}.mapf{width:100%;height:260px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);display:block}.mapnote{font-size:.8rem;color:var(--sub);margin:6px 0 0}.pick{display:block;width:100%;min-height:44px;text-align:left;background:transparent;border:0;color:var(--ink);font:inherit;font-weight:700;padding:4px 0;cursor:pointer}.sp.on{border-left-width:8px;background:var(--bg2)}
+.sp{border-left:4px solid var(--accent);padding-left:10px;margin:8px 0}
 .sp h3{margin:0;font-size:1rem}.sp p{margin:2px 0;font-size:.9rem;color:var(--sub);white-space:pre-wrap}
 .note{background:var(--note);color:#222;padding:8px 10px;border-radius:4px;font-size:.85rem;transform:rotate(-.6deg);margin-bottom:12px}
 [data-theme=dark] .note{color:#F1E9D2}
@@ -73,24 +73,24 @@ nav button .i{display:block;font-size:1.4rem;line-height:1.2}
 nav button.on{opacity:1;font-weight:700;border-top-color:var(--note);background:rgba(255,255,255,.12)}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:20px;z-index:80;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
 #toast.show{opacity:1}
-#inst{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:3px solid var(--ink);border-radius:14px;padding:12px;transform:translateY(160%);transition:transform .5s ease;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#inst{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--card);border:1px solid var(--ink);border-radius:14px;padding:12px;transform:translateY(160%);transition:transform .5s ease;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #inst.show{transform:none}#inst p{flex:1;margin:0;min-width:180px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>🧳 たびよし<small>旅の準備とおまもり手帳</small></h1>
+  <h1>🧳 たびよし<small>旅の楽しみも、いざというときの安心もひとつに</small></h1>
   <button class="hb" data-act="help" aria-label="使い方・ヘルプ">？</button>
   <button class="hb" data-act="dark" aria-label="ダークモード切替" id="darkBtn">🌙</button>
   <button class="hb" data-act="settings" aria-label="設定">⚙</button>
 </header>
 <main id="view"></main>
-<div id="inst" role="dialog" aria-label="ホーム画面に追加"><p>📲 ホーム画面に追加してアプリとして使う</p><button class="btn pri" data-act="install">追加する</button><button class="btn" data-act="instclose">とじる</button></div>
+<div id="inst" role="dialog" aria-label="ホーム画面に追加"><p>📲 ホーム画面に追加してアプリとして使う</p><button class="btn pri" data-act="install">追加する</button><button class="btn" data-act="instclose">閉じる</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modalRoot"></div>
 <nav aria-label="メニュー">
-  <button data-tab="pack"><span class="i">🎒</span>じゅんび</button>
+  <button data-tab="pack"><span class="i">🎒</span>準備</button>
   <button data-tab="map"><span class="i">🗺</span>マップ・メモ</button>
   <button data-tab="sos"><span class="i">🛟</span>おまもりSOS</button>
 </nav>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var CATS = { '観光': '🏯', 'グルメ': '🍜', 'ホテル': '🛏', '移動': '🚃' };
 
   var mem = null, S;
-  function fresh() { var id = uid(); return { lists: [{ id: id, title: 'はじめての旅', items: [] }], cur: id, spots: [], pref: '', mysos: [], checks: {}, pass: { on: false, code: '' }, dark: false, route: true, seen: false, instDone: false }; }
+  function fresh() { var id = uid(); return { lists: [{ id: id, title: '初めての旅', items: [] }], cur: id, spots: [], pref: '', mysos: [], checks: {}, pass: { on: false, code: '' }, dark: false, route: true, seen: false, instDone: false }; }
   function load() {
     try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.lists && o.lists.length) return o; } } catch (e) { if (mem) return mem; }
     return mem || fresh();
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function applyTheme() { document.documentElement.setAttribute('data-theme', S.dark ? 'dark' : 'light'); var b = document.getElementById('darkBtn'); if (b) b.textContent = S.dark ? '☀️' : '🌙'; }
   function telHref(n) { return 'tel:' + String(n).replace(/#/g, '%23').replace(/[^0-9+%A-F]/g, ''); }
 
-  /* ---------- じゅんび ---------- */
+  /* ---------- 準備 ---------- */
   function renderPack() {
     var L = cur(), n = L.items.length, d = L.items.filter(function (x) { return x.done; }).length, all = n > 0 && d === n;
     var h = '<div class="card"><h2>📒 旅のタイトル</h2><div class="row"><select id="listSel" aria-label="旅を切り替え">' +
@@ -149,49 +149,39 @@ document.addEventListener('DOMContentLoaded', function () {
     h += '<div class="card"><h2>✏️ 持ち物を足す</h2><div class="chips" role="tablist">' +
       Object.keys(TPL).map(function (c) { return '<button class="chip' + (c === tplCat ? ' on' : '') + '" data-cat="' + esc(c) + '">' + (c === tplCat ? '✔ ' : '') + esc(c) + '</button>'; }).join('') + '</div><div class="chips" style="margin-top:8px">' +
       TPL[tplCat].map(function (t) { var u = L.items.some(function (x) { return x.t === t; }); return '<button class="chip' + (u ? ' used' : '') + '" data-tpl="' + esc(t) + '">' + (u ? '✔ ' : '＋ ') + esc(t) + '</button>'; }).join('') +
-      '</div><div class="row"><input id="newItem" placeholder="自由に書いて追加" maxlength="40"><button class="btn pri" data-act="additem">追加</button></div></div>';
+      '</div><div class="row"><input id="newItem" placeholder="自由に書いて追加" maxlength="40"><input id="newQty" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="個数"><button class="btn pri" data-act="additem">追加</button></div></div>';
     h += '<div class="card"><h2>🎒 持ち物（' + d + '/' + n + '）</h2>';
     if (!n) h += '<p style="color:var(--sub)">上のボタンから、持ち物を足してみましょう。</p>';
     L.items.forEach(function (it, i) {
+      var q = it.q || 1;
       h += '<div class="item' + (it.done ? ' done' : '') + '"><label><input type="checkbox" data-chk="' + it.id + '"' + (it.done ? ' checked' : '') + '><span class="mk">' + (it.done ? '✔' : '□') + '</span><span class="t">' + esc(it.t) + '</span></label>' +
+        '<span class="qty"><button class="sm" data-qm="' + it.id + '" aria-label="個数を減らす"' + (q <= 1 ? ' disabled' : '') + '>−</button><b>× ' + q + '</b><button class="sm" data-qp="' + it.id + '" aria-label="個数を増やす">＋</button></span>' +
         '<button class="sm" data-up="' + it.id + '" aria-label="上へ"' + (i === 0 ? ' disabled' : '') + '>↑</button><button class="sm" data-dn="' + it.id + '" aria-label="下へ"' + (i === n - 1 ? ' disabled' : '') + '>↓</button><button class="sm" data-del="' + it.id + '" aria-label="削除">✕</button></div>';
     });
     view.innerHTML = h + '</div>';
   }
 
   /* ---------- マップ・メモ ---------- */
-  function mapsUrl(s) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.name || '') + ' ' + (s.addr || '')); }
+  function mapQ(s) { return encodeURIComponent((s.name || '') + ' ' + (s.addr || '')); }
+  function mapsUrl(s) { return 'https://www.google.com/maps/search/?api=1&query=' + mapQ(s); }
   function spotCard(s, i) {
-    return '<div class="sp"><h3>' + (CATS[s.cat] || '📍') + ' ' + (i + 1) + '. ' + esc(s.name) + ' <small>（' + esc(s.cat) + '）</small></h3>' +
-      (s.memo ? '<p>' + esc(s.memo) + '</p>' : '') + (s.addr ? '<p>📍 ' + esc(s.addr) + '</p>' : '') +
-      '<div class="row"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + mapsUrl(s) + '" target="_blank" rel="noopener">🌐 地図アプリで開く（オンライン）</a>' +
-      '<button class="btn" data-place="' + s.id + '">' + (s.x == null ? '📌 ピンを立てる' : '📌 ピンを動かす') + '</button><button class="btn dng" data-delspot="' + s.id + '">🗑 削除</button></div></div>';
+    var on = sel === s.id;
+    return '<div class="sp' + (on ? ' on' : '') + '"><button class="pick" data-pick="' + s.id + '">' + (CATS[s.cat] || '📍') + ' ' + (i + 1) + '. ' + esc(s.name) + '（' + esc(s.cat) + '）' + (on ? ' ✔ 地図に表示中' : '') + '</button>' +
+      (s.time ? '<p>🕒 予約・時間：' + esc(s.time) + '</p>' : '') + (s.memo ? '<p>📝 ' + esc(s.memo) + '</p>' : '') + (s.addr ? '<p>📍 ' + esc(s.addr) + '</p>' : '') +
+      '<div class="row"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="' + mapsUrl(s) + '" target="_blank" rel="noopener">🌐 外部地図アプリで開く</a>' +
+      '<button class="btn dng" data-delspot="' + s.id + '">🗑 削除</button></div></div>';
   }
   function renderMap() {
-    var h = '<div class="card"><h2>📝 スポットを登録</h2><div class="row"><input id="spName" placeholder="場所の名前（例：首里城）" maxlength="40"><select id="spCat" aria-label="カテゴリ">' +
+    var cs = S.spots.filter(function (s) { return s.id === sel; })[0] || null;
+    var h = '<div class="card" id="mapCard"><h2>🗺 地図</h2>';
+    if (cs) h += '<p style="margin:0 0 6px"><b>' + esc(cs.name) + '</b></p><iframe class="mapf" title="地図：' + esc(cs.name) + '" src="https://maps.google.com/maps?q=' + mapQ(cs) + '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+    else h += '<p style="color:var(--sub)">下の一覧からスポットを選ぶと、ここに地図が表示されます。</p>';
+    h += '<p class="mapnote">📶 電波がないと地図は表示されません。その場合も、下の一覧と「外部地図アプリで開く」は使えます。</p></div>';
+    h += '<div class="card"><h2>📋 登録スポット（' + S.spots.length + '）</h2>' + (S.spots.length ? S.spots.map(spotCard).join('') : '<p style="color:var(--sub)">まだスポットがありません。下のフォームから登録しましょう。</p>') + '</div>';
+    h += '<div class="card"><h2>📝 スポットを登録</h2><div class="row"><input id="spName" placeholder="場所の名前（例：首里城）" maxlength="40"><select id="spCat" aria-label="カテゴリ">' +
       Object.keys(CATS).map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select></div>' +
-      '<div class="row"><input id="spAddr" placeholder="住所・エリア（任意）" maxlength="80"></div><div class="row"><textarea id="spMemo" rows="2" placeholder="メモ（予約時間・名物・営業時間など）" maxlength="300"></textarea></div>' +
+      '<div class="row"><input id="spAddr" placeholder="住所・エリア（地図表示の精度が上がります）" maxlength="80"></div><div class="row"><input id="spTime" placeholder="予約時間・営業時間（任意）" maxlength="40"></div><div class="row"><textarea id="spMemo" rows="2" placeholder="メモ（名物・予約番号など）" maxlength="300"></textarea></div>' +
       '<button class="btn pri" data-act="addspot">＋ 登録する</button></div>';
-    h += '<div class="seg"><button data-mm="board" class="' + (mapMode === 'board' ? 'on' : '') + '">🗺 マップボード</button><button data-mm="list" class="' + (mapMode === 'list' ? 'on' : '') + '">📋 カードリスト</button></div>';
-    if (mapMode === 'board') {
-      var P = S.spots.filter(function (s) { return s.x != null; });
-      h += '<div class="card">' + (placing ? '<div class="note">📌 ボードの置きたい場所をタップしてください</div>' : '<div class="note">ピンをタップするとメモが開きます。上が北です（方角・距離は目安）。</div>') +
-        '<svg class="board" id="board" viewBox="0 0 300 300" role="img" aria-label="マイ旅マップボード">';
-      for (var g = 50; g < 300; g += 50) h += '<line x1="' + g + '" y1="0" x2="' + g + '" y2="300" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/><line x1="0" y1="' + g + '" x2="300" y2="' + g + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>';
-      h += '<text x="150" y="14" text-anchor="middle" font-size="12" fill="var(--sub)">北 N</text><text x="150" y="294" text-anchor="middle" font-size="12" fill="var(--sub)">南 S</text><text x="6" y="154" font-size="12" fill="var(--sub)">西</text><text x="276" y="154" font-size="12" fill="var(--sub)">東</text>';
-      if (S.route && P.length > 1) h += '<polyline points="' + P.map(function (s) { return s.x + ',' + s.y; }).join(' ') + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7 5"/>';
-      P.forEach(function (s) {
-        var i = S.spots.indexOf(s), on = sel === s.id;
-        h += '<g data-pin="' + s.id + '" style="cursor:pointer"><rect x="' + (s.x - 17) + '" y="' + (s.y - 17) + '" width="34" height="34" rx="' + (s.cat === '観光' ? 4 : 17) + '" fill="var(--card)" stroke="var(--ink)" stroke-width="' + (on ? 4 : 2) + '"' + (on ? '' : '') + '/><text x="' + s.x + '" y="' + (s.y + 6) + '" text-anchor="middle" font-size="18">' + (CATS[s.cat] || '📍') + '</text><text x="' + (s.x + 14) + '" y="' + (s.y - 12) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">' + (i + 1) + '</text></g>';
-      });
-      h += '</svg><div class="row"><button class="chip' + (S.route ? ' on' : '') + '" data-act="route">' + (S.route ? '✔ ' : '') + '順番のルート線</button></div>';
-      var cs = S.spots.filter(function (s) { return s.id === sel; })[0];
-      if (cs) h += spotCard(cs, S.spots.indexOf(cs));
-      if (!S.spots.length) h += '<p style="color:var(--sub)">スポットを登録すると、ここにピンを立てられます。</p>';
-      h += '</div>';
-    } else {
-      h += '<div class="card">' + (S.spots.length ? S.spots.map(spotCard).join('') : '<p style="color:var(--sub)">まだスポットがありません。</p>') + '</div>';
-    }
     view.innerHTML = h;
   }
 
@@ -208,12 +198,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   function renderSos() {
     var e = null; S.mysos.forEach(function (m) { if (m.id === editSos) e = m; });
-    var h = '<div class="note">※プリセット情報は2026年時点の目安です。渡航前に最新状況をご確認ください</div>';
+    var h = '<div class="note">※プリセット情報は2026年時点の目安です。旅行前に最新状況をご確認ください</div>';
     h += '<div class="card"><h2>⭐ マイSOS（宿・レンタカー・保険・かかりつけ）</h2>';
-    if (!S.mysos.length) h += '<p style="color:var(--sub)">いちばん確実なのは、自分で登録した連絡先です。まず1件追加しましょう。</p>';
+    if (!S.mysos.length) h += '<p style="color:var(--sub)">一番確実なのは、自分で登録した連絡先です。まず1件追加しましょう。</p>';
     S.mysos.forEach(function (m) { h += sosRow('m:' + m.id, m.name, m.memo || '', m.tel) + '<div class="row"><button class="btn" data-esos="' + m.id + '">✏️ 編集</button><button class="btn dng" data-dsos="' + m.id + '">🗑 削除</button></div>'; });
     h += '<div class="row"><input id="msName" placeholder="名前（例：宿泊先ホテル）" maxlength="30" value="' + esc(e ? e.name : '') + '"></div><div class="row"><input id="msTel" type="tel" inputmode="tel" placeholder="電話番号" maxlength="20" value="' + esc(e ? e.tel : '') + '"></div><div class="row"><input id="msMemo" placeholder="メモ（住所・予約番号など）" maxlength="80" value="' + esc(e ? e.memo : '') + '"></div>' +
-      '<button class="btn pri" data-act="savesos">' + (e ? '✔ 更新する' : '＋ 登録する') + '</button>' + (e ? ' <button class="btn" data-act="cancelsos">やめる</button>' : '') + '</div>';
+      '<button class="btn pri" data-act="savesos">' + (e ? '✔ 更新する' : '＋ 登録する') + '</button>' + (e ? ' <button class="btn" data-act="cancelsos">キャンセル</button>' : '') + '</div>';
     h += '<div class="card"><h2>📍 行き先エリア</h2><select id="prefSel" aria-label="都道府県"><option value="">都道府県を選ぶ</option>' + PREFS.map(function (p) { return '<option' + (p === S.pref ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>';
     if (S.pref) {
       h += '<div class="card"><h2>🧭 ' + esc(S.pref) + 'の目安</h2>' +
@@ -235,13 +225,13 @@ document.addEventListener('DOMContentLoaded', function () {
   function modal(html) { mroot.innerHTML = '<div class="ov" data-act="ovclose"><div class="modal" role="dialog" aria-modal="true">' + html + '</div></div>'; }
   function closeModal() { mroot.innerHTML = ''; }
   function helpModal() {
-    modal('<h2>📖 使い方</h2><p><b>🎒 じゅんび</b>：カテゴリのボタンで持ち物を追加。全部チェックすると「準備完了」スタンプが押されます。旅ごとにリストを切り替えられます。</p><p><b>🗺 マップ・メモ</b>：行きたい場所を登録し、ボード上にピンを立てて並べます。ボードは目安の配置図で、ネットなしでも使えます。</p><p><b>🛟 おまもりSOS</b>：まず「マイSOS」に宿などを登録。都道府県を選ぶと目安の窓口が出ます。出発前に電話番号を確かめて「確認済み」にチェックしましょう。</p><p><b>⚙ 設定</b>：パスコードの設定・変更・解除ができます（初期はオフ）。</p><p style="color:var(--sub);font-size:.85rem">データはこの端末内にだけ保存されます。</p><button class="btn pri" data-act="close">とじる</button>');
+    modal('<h2>📖 使い方</h2><p><b>🎒 準備</b>：カテゴリのボタンで持ち物を追加し、個数は − / ＋ で変えられます。全部チェックすると「準備完了」スタンプが押されます。旅ごとにリストを切り替えられます。</p><p><b>🗺 マップ・メモ</b>：行きたい場所を名前と住所で登録し、一覧から選ぶと地図が表示されます。地図は電波がある時だけ表示されますが、一覧は圏外でも見られます。</p><p><b>🛟 おまもりSOS</b>：まず「マイSOS」に宿などを登録。都道府県を選ぶと目安の窓口が出ます。旅行前に電話番号を確認して「確認済み」にチェックしましょう。</p><p><b>⚙ 設定</b>：パスコードの設定・変更・解除ができます（初期はオフ）。</p><p style="color:var(--sub);font-size:.85rem">データはこの端末内にだけ保存されます。</p><button class="btn pri" data-act="close">閉じる</button>');
   }
   function settingsModal() {
-    modal('<h2>⚙ 設定</h2><div class="card"><h2>🔒 パスコード（4けた）</h2><p>状態：' + (S.pass.on ? '✔ オン' : '□ オフ') + '</p><input id="pc1" type="password" inputmode="numeric" maxlength="4" placeholder="新しい4けた" autocomplete="off"><div class="row"><button class="btn pri" data-act="setpass">設定・変更</button>' + (S.pass.on ? '<button class="btn dng" data-act="offpass">解除</button>' : '') + '</div></div><div class="card"><h2>🧳 旅行プロファイル</h2><p>旅のタイトルは「じゅんび」タブで追加・切替・削除できます。</p></div><button class="btn pri" data-act="close">とじる</button>');
+    modal('<h2>⚙ 設定</h2><div class="card"><h2>🔒 パスコード（4桁）</h2><p>状態：' + (S.pass.on ? '✔ オン' : '□ オフ') + '</p><input id="pc1" type="password" inputmode="numeric" maxlength="4" placeholder="新しい4桁" autocomplete="off"><div class="row"><button class="btn pri" data-act="setpass">設定・変更</button>' + (S.pass.on ? '<button class="btn dng" data-act="offpass">解除</button>' : '') + '</div></div><div class="card"><h2>🧳 旅行プロファイル</h2><p>旅のタイトルは「準備」タブで追加・切替・削除できます。</p></div><button class="btn pri" data-act="close">閉じる</button>');
   }
   function lockScreen() {
-    mroot.innerHTML = '<div class="ov" style="background:var(--paper)"><div class="modal"><h2>🔒 たびよし</h2><p>パスコードを入力してください</p><input id="lk" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="パスコード"><div class="row"><button class="btn pri" data-act="unlock">ひらく</button></div></div></div>';
+    mroot.innerHTML = '<div class="ov" style="background:var(--paper)"><div class="modal"><h2>🔒 たびよし</h2><p>パスコードを入力してください</p><input id="lk" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="パスコード"><div class="row"><button class="btn pri" data-act="unlock">開く</button></div></div></div>';
   }
   function stampOverlay() {
     mroot.innerHTML = '<div class="ov" data-act="ovclose"><div class="stamp" role="img" aria-label="準備完了！旅を楽しもう！" style="background:var(--card);margin:0;width:260px;height:260px"><b>✔</b><span>準備完了！</span><small>旅を楽しもう！</small></div></div>';
@@ -250,7 +240,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- イベント ---------- */
   function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
-  function addItem(t) { t = (t || '').trim(); if (!t) { toast('持ち物の名前を入れてください'); return; } cur().items.push({ id: uid(), t: t, done: false }); save(); render(); }
+  function addItem(t, q) {
+    t = (t || '').trim(); if (!t) { toast('持ち物の名前を入れてください'); return; }
+    q = Math.max(1, Math.min(99, parseInt(q, 10) || 1));
+    var ex = cur().items.filter(function (x) { return x.t === t; })[0];
+    if (ex) ex.q = Math.min(99, (ex.q || 1) + q); else cur().items.push({ id: uid(), t: t, q: q, done: false });
+    save(); render();
+  }
+  function qty(id, d) { cur().items.forEach(function (x) { if (x.id === id) x.q = Math.max(1, Math.min(99, (x.q || 1) + d)); }); save(); render(); }
   function move(id, dir) { var a = cur().items, i = a.findIndex(function (x) { return x.id === id; }), j = i + dir; if (i < 0 || j < 0 || j >= a.length) return; var t = a[i]; a[i] = a[j]; a[j] = t; save(); render(); }
 
   document.addEventListener('click', function (ev) {
@@ -258,22 +255,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var el;
     if ((el = t.closest('[data-tab]'))) { tab = el.getAttribute('data-tab'); render(); window.scrollTo(0, 0); return; }
     if ((el = t.closest('[data-cat]'))) { tplCat = el.getAttribute('data-cat'); render(); return; }
-    if ((el = t.closest('[data-tpl]'))) { var nm = el.getAttribute('data-tpl'); if (!cur().items.some(function (x) { return x.t === nm; })) { addItem(nm); toast('「' + nm + '」を追加しました'); } else toast('すでにリストにあります'); return; }
+    if ((el = t.closest('[data-tpl]'))) { var nm = el.getAttribute('data-tpl'); addItem(nm, 1); toast('「' + nm + '」を追加しました'); return; }
+    if ((el = t.closest('[data-qm]'))) { qty(el.getAttribute('data-qm'), -1); return; }
+    if ((el = t.closest('[data-qp]'))) { qty(el.getAttribute('data-qp'), 1); return; }
     if ((el = t.closest('[data-up]'))) { move(el.getAttribute('data-up'), -1); return; }
     if ((el = t.closest('[data-dn]'))) { move(el.getAttribute('data-dn'), 1); return; }
     if ((el = t.closest('[data-del]'))) { var id = el.getAttribute('data-del'); cur().items = cur().items.filter(function (x) { return x.id !== id; }); save(); render(); toast('削除しました'); return; }
-    if ((el = t.closest('[data-mm]'))) { mapMode = el.getAttribute('data-mm'); render(); return; }
-    if ((el = t.closest('[data-place]'))) { placing = el.getAttribute('data-place'); sel = null; mapMode = 'board'; render(); toast('ボードをタップして置いてください'); return; }
-    if ((el = t.closest('[data-delspot]'))) { var sid = el.getAttribute('data-delspot'); S.spots = S.spots.filter(function (s) { return s.id !== sid; }); sel = null; save(); render(); toast('削除しました'); return; }
-    if ((el = t.closest('[data-pin]'))) { if (placing) return; sel = el.getAttribute('data-pin'); render(); return; }
+    if ((el = t.closest('[data-delspot]'))) { var sid = el.getAttribute('data-delspot'); S.spots = S.spots.filter(function (s) { return s.id !== sid; }); if (sel === sid) sel = null; save(); render(); toast('削除しました'); return; }
+    if ((el = t.closest('[data-pick]'))) { sel = el.getAttribute('data-pick'); render(); var mc = document.getElementById('mapCard'); if (mc && mc.scrollIntoView) mc.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if ((el = t.closest('[data-esos]'))) { editSos = el.getAttribute('data-esos'); render(); return; }
     if ((el = t.closest('[data-dsos]'))) { var did = el.getAttribute('data-dsos'); S.mysos = S.mysos.filter(function (m) { return m.id !== did; }); delete S.checks['m:' + did]; save(); render(); toast('削除しました'); return; }
-    if (t.closest('#board') && placing) {
-      var svg = document.getElementById('board'), r = svg.getBoundingClientRect();
-      var x = Math.max(18, Math.min(282, Math.round((ev.clientX - r.left) / r.width * 300))), y = Math.max(18, Math.min(282, Math.round((ev.clientY - r.top) / r.height * 300)));
-      S.spots.forEach(function (s) { if (s.id === placing) { s.x = x; s.y = y; } });
-      sel = placing; placing = null; save(); render(); toast('ピンを立てました'); return;
-    }
     if ((el = t.closest('[data-act]'))) {
       var a = el.getAttribute('data-act');
       if (a === 'ovclose') { if (t === el || t.classList.contains('stamp')) closeModal(); return; }
@@ -285,9 +276,8 @@ document.addEventListener('DOMContentLoaded', function () {
       else if (a === 'renlist') { var nn = window.prompt('新しい名前', cur().title); if (nn && nn.trim()) { cur().title = nn.trim().slice(0, 30); save(); render(); } }
       else if (a === 'reset') { cur().items.forEach(function (x) { x.done = false; }); stampShown = false; save(); render(); toast('チェックをリセットしました'); }
       else if (a === 'dellist') { if (S.lists.length < 2) { toast('最後の1つは削除できません'); return; } if (window.confirm('「' + cur().title + '」を削除しますか？')) { S.lists = S.lists.filter(function (x) { return x.id !== S.cur; }); S.cur = S.lists[0].id; save(); render(); } }
-      else if (a === 'additem') { var inp = document.getElementById('newItem'); addItem(inp ? inp.value : ''); }
-      else if (a === 'addspot') { var sn = val('spName'); if (!sn) { toast('場所の名前を入れてください'); return; } var ns = { id: uid(), name: sn, cat: val('spCat') || '観光', addr: val('spAddr'), memo: val('spMemo'), x: null, y: null }; S.spots.push(ns); save(); placing = ns.id; mapMode = 'board'; render(); toast('登録しました。ボードをタップしてピンを立てましょう'); }
-      else if (a === 'route') { S.route = !S.route; save(); render(); }
+      else if (a === 'additem') { var inp = document.getElementById('newItem'); addItem(inp ? inp.value : '', val('newQty')); }
+      else if (a === 'addspot') { var sn = val('spName'); if (!sn) { toast('場所の名前を入れてください'); return; } var ns = { id: uid(), name: sn, cat: val('spCat') || '観光', addr: val('spAddr'), time: val('spTime'), memo: val('spMemo') }; S.spots.push(ns); sel = ns.id; save(); render(); toast('登録しました'); }
       else if (a === 'savesos') {
         var n1 = val('msName'), tl = val('msTel'); if (!n1 || !tl) { toast('名前と電話番号を入れてください'); return; }
         if (editSos) { S.mysos.forEach(function (m) { if (m.id === editSos) { m.name = n1; m.tel = tl; m.memo = val('msMemo'); } }); editSos = null; }
@@ -295,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
         save(); render(); toast('マイSOSを保存しました');
       }
       else if (a === 'cancelsos') { editSos = null; render(); }
-      else if (a === 'setpass') { var c = val('pc1'); if (!/^\d{4}$/.test(c)) { toast('数字4けたで入力してください'); return; } S.pass = { on: true, code: c }; unlocked = true; save(); closeModal(); toast('パスコードを設定しました'); }
+      else if (a === 'setpass') { var c = val('pc1'); if (!/^\d{4}$/.test(c)) { toast('数字4桁で入力してください'); return; } S.pass = { on: true, code: c }; unlocked = true; save(); closeModal(); toast('パスコードを設定しました'); }
       else if (a === 'offpass') { S.pass = { on: false, code: '' }; save(); closeModal(); toast('パスコードを解除しました'); }
       else if (a === 'unlock') { if (val('lk') === S.pass.code) { unlocked = true; closeModal(); } else { toast('パスコードが違います'); } }
       else if (a === 'install') { if (deferred) { try { deferred.prompt(); } catch (e2) {} deferred = null; } hideInst(); }
@@ -318,7 +308,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   document.addEventListener('keydown', function (ev) {
-    if (ev.key === 'Enter' && ev.target && ev.target.id === 'newItem') addItem(ev.target.value);
+    if (ev.key === 'Enter' && ev.target && ev.target.id === 'newItem') addItem(ev.target.value, val('newQty'));
     if (ev.key === 'Escape' && !(S.pass.on && !unlocked)) closeModal();
   });
 

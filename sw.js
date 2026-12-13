@@ -1,4 +1,4 @@
-var CACHE = 'tabiyoshi-v1';
+var CACHE = 'tabiyoshi-v2';
 var FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
